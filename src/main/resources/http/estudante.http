@@ -1,0 +1,65 @@
+### ============================================================
+### TESTES HTTP — Recurso: ESTUDANTE
+### ============================================================
+###
+### Certifique-se de que o servidor está rodando em localhost:8080
+### Use a extensão "REST Client" do VSCode para executar.
+### ============================================================
+
+### 1. GET — Listar todos os estudantes
+###    Retorna: HTTP 200 OK + lista com 10 estudantes
+GET http://localhost:8080/estudantes
+Accept: application/json
+
+###
+
+### 2. GET — Buscar estudante por ID (id=3 = Fernanda Oliveira)
+###    Retorna: HTTP 200 OK + dados do estudante
+GET http://localhost:8080/estudantes/3
+Accept: application/json
+
+###
+
+### 3. GET — Buscar estudante inexistente (id=99)
+###    Retorna: HTTP 404 Not Found
+GET http://localhost:8080/estudantes/99
+Accept: application/json
+
+###
+
+### 4. POST — Criar novo estudante
+###    Retorna: HTTP 201 Created + estudante com ID gerado (11)
+###
+###    Formato de data: "yyyy-MM-dd" (ex: 2004-06-15)
+POST http://localhost:8080/estudantes
+Content-Type: application/json
+
+{
+  "nome": "Pedro Alves Souza",
+  "email": "pedro.alves@email.com",
+  "nascimento": "2004-06-15",
+  "anoIngresso": 2023
+}
+
+###
+
+### 5. PUT — Atualizar estudante de ID=1 (Ana Paula Souza)
+###    Retorna: HTTP 200 OK + dados atualizados
+###    ATENÇÃO: envie TODOS os campos, pois PUT faz substituição total.
+PUT http://localhost:8080/estudantes/1
+Content-Type: application/json
+
+{
+  "nome": "Ana Paula Souza Silva",
+  "email": "ana.souza.silva@email.com",
+  "nascimento": "2002-03-15",
+  "anoIngresso": 2020
+}
+
+###
+
+### 6. DELETE — Remover estudante de ID=10 (Felipe Cardoso)
+###    Retorna: HTTP 204 No Content
+DELETE http://localhost:8080/estudantes/10
+
+###

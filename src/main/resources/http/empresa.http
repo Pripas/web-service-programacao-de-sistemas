@@ -1,0 +1,70 @@
+### ============================================================
+### TESTES HTTP — Recurso: EMPRESA
+### ============================================================
+###
+### Como usar este arquivo:
+###   Instale a extensão "REST Client" no VSCode.
+###   Clique em "Send Request" acima de cada requisição.
+###   O servidor deve estar rodando em http://localhost:8080
+###
+### Separador de requisições: ###
+### Cada bloco ### é uma requisição separada e independente.
+### ============================================================
+
+### 1. GET — Listar todas as empresas
+###    Retorna: HTTP 200 OK + lista de empresas em JSON
+GET http://localhost:8080/empresas
+Accept: application/json
+
+###
+
+### 2. GET — Buscar empresa por ID (id=1)
+###    Retorna: HTTP 200 OK + dados da empresa
+###    Se não encontrar: HTTP 404 Not Found
+GET http://localhost:8080/empresas/1
+Accept: application/json
+
+###
+
+### 3. GET — Buscar empresa que NÃO existe (id=999)
+###    Retorna: HTTP 404 Not Found
+GET http://localhost:8080/empresas/999
+Accept: application/json
+
+###
+
+### 4. POST — Criar nova empresa
+###    Retorna: HTTP 201 Created + dados da empresa criada (com ID gerado)
+###
+###    Content-Type informa ao servidor que o corpo é JSON
+POST http://localhost:8080/empresas
+Content-Type: application/json
+
+{
+  "nome": "Zeta Tecnologia LTDA",
+  "cnpj": "44.555.666/0001-77",
+  "emailContato": "contato@zetatech.com"
+}
+
+###
+
+### 5. PUT — Atualizar empresa de ID=1
+###    Retorna: HTTP 200 OK + empresa com dados atualizados
+###    ATENÇÃO: PUT substitui TODOS os campos. Envie todos os dados.
+PUT http://localhost:8080/empresas/1
+Content-Type: application/json
+
+{
+  "nome": "Empresa Alfa LTDA (Atualizada)",
+  "cnpj": "12.345.678/0001-90",
+  "emailContato": "novo-contato@empresa-alfa.com"
+}
+
+###
+
+### 6. DELETE — Remover empresa de ID=2
+###    Retorna: HTTP 204 No Content (sucesso sem corpo)
+###    Se não encontrar: HTTP 404 Not Found
+DELETE http://localhost:8080/empresas/2
+
+###

@@ -1,0 +1,83 @@
+### ============================================================
+### TESTES HTTP — Recurso: VAGA
+### ============================================================
+###
+### Certifique-se de que o servidor está rodando em localhost:8080
+### Use a extensão "REST Client" do VSCode para executar.
+### ============================================================
+
+### 1. GET — Listar todas as vagas
+###    Retorna: HTTP 200 OK + lista com 7 vagas
+GET http://localhost:8080/vagas
+Accept: application/json
+
+###
+
+### 2. GET — Buscar vaga por ID (id=1 = Desenvolvedor Java)
+###    Retorna: HTTP 200 OK + dados da vaga
+GET http://localhost:8080/vagas/1
+Accept: application/json
+
+###
+
+### 3. GET — Listar vagas da Empresa Alfa LTDA (idEmpresa=1)
+###    Endpoint especial que filtra vagas por empresa
+###    Retorna: vagas de id=1 (Desenvolvedor Java) e id=6 (Consultor de Projetos)
+GET http://localhost:8080/vagas/empresa/1
+Accept: application/json
+
+###
+
+### 4. GET — Listar vagas da empresa Beta Comércio ME (idEmpresa=2)
+###    Retorna: vagas de id=2 e id=7
+GET http://localhost:8080/vagas/empresa/2
+Accept: application/json
+
+###
+
+### 5. GET — Buscar vaga inexistente (id=99)
+###    Retorna: HTTP 404 Not Found
+GET http://localhost:8080/vagas/99
+Accept: application/json
+
+###
+
+### 6. POST — Criar nova vaga
+###    Retorna: HTTP 201 Created + vaga com ID gerado (8)
+###
+###    ativo: true = vaga aberta / false = vaga encerrada
+###    idEmpresa: ID da empresa que está publicando a vaga
+POST http://localhost:8080/vagas
+Content-Type: application/json
+
+{
+  "titulo": "Analista de QA",
+  "descricao": "Testes manuais e automatizados de software. Conhecimentos em Selenium e JUnit.",
+  "publicacao": "2025-11-10",
+  "ativo": true,
+  "idEmpresa": 3
+}
+
+###
+
+### 7. PUT — Atualizar vaga de ID=3 (Engenheiro de Software)
+###    Ativamos a vaga que estava como ativo=false
+###    Retorna: HTTP 200 OK + dados atualizados
+PUT http://localhost:8080/vagas/3
+Content-Type: application/json
+
+{
+  "titulo": "Engenheiro de Software Sênior",
+  "descricao": "Desenvolvimento de soluções para sistemas corporativos, integração e automação.",
+  "publicacao": "2025-10-03",
+  "ativo": true,
+  "idEmpresa": 3
+}
+
+###
+
+### 8. DELETE — Remover vaga de ID=5 (Designer Digital)
+###    Retorna: HTTP 204 No Content
+DELETE http://localhost:8080/vagas/5
+
+###
