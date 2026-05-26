@@ -10,36 +10,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/*
- * ============================================================
- *  CONTROLLER: VagaController
- * ============================================================
- *
- * Gerencia o recurso VAGA no Web Service REST.
- * URL base: http://localhost:8080/vagas
- *
- * Endpoints disponíveis:
- *   GET    /vagas               → lista todas as vagas
- *   GET    /vagas/{id}          → busca vaga pelo ID
- *   GET    /vagas/empresa/{id}  → lista vagas de uma empresa específica
- *   POST   /vagas               → cria nova vaga
- *   PUT    /vagas/{id}          → atualiza vaga existente
- *   DELETE /vagas/{id}          → remove vaga
- *
- * Diferencial deste controller:
- *   Possui um endpoint extra GET /vagas/empresa/{idEmpresa} que
- *   filtra as vagas por empresa — útil para ver quais vagas pertencem
- *   a cada empresa.
- * ============================================================
- */
+
 @RestController
 @RequestMapping("/vagas")
 public class VagaController {
 
-    /*
-     * Lista em memória com as 7 vagas do enunciado.
-     * O último parâmetro (Long) é o idEmpresa — referência à empresa dona da vaga.
-     */
+    
     private List<Vaga> vagas = new ArrayList<>(List.of(
         new Vaga(1L, "Desenvolvedor Java",
             "Atuação em projetos backend com Java e Spring. Experiência desejada em APIs REST.",
@@ -70,22 +46,15 @@ public class VagaController {
             LocalDate.of(2025, 10, 4), true, 2L)
     ));
 
-    // Próximo ID para novas vagas
     private Long proximoId = 8L;
 
-    // --------------------------------------------------------
-    //  GET /vagas
-    //  Retorna todas as vagas cadastradas
-    // --------------------------------------------------------
+    
     @GetMapping
     public ResponseEntity<List<Vaga>> listarTodas() {
         return ResponseEntity.ok(vagas);
     }
 
-    // --------------------------------------------------------
-    //  GET /vagas/{id}
-    //  Busca uma vaga específica pelo ID
-    // --------------------------------------------------------
+   
     @GetMapping("/{id}")
     public ResponseEntity<Vaga> buscarPorId(@PathVariable Long id) {
         Optional<Vaga> vaga = vagas.stream()
@@ -97,17 +66,7 @@ public class VagaController {
             .orElse(ResponseEntity.notFound().build());
     }
 
-    // --------------------------------------------------------
-    //  GET /vagas/empresa/{idEmpresa}
-    //  Retorna todas as vagas de uma empresa específica
-    // --------------------------------------------------------
-    /*
-     * Este é um endpoint de FILTRO — não busca pelo ID da vaga,
-     * mas sim pelo ID da empresa. Útil para ver quais vagas cada
-     * empresa publicou.
-     *
-     * Exemplo: GET /vagas/empresa/1 → vagas da "Empresa Alfa LTDA"
-     */
+    
     @GetMapping("/empresa/{idEmpresa}")
     public ResponseEntity<List<Vaga>> listarPorEmpresa(@PathVariable Long idEmpresa) {
         List<Vaga> vagasDaEmpresa = vagas.stream()
@@ -116,20 +75,6 @@ public class VagaController {
         return ResponseEntity.ok(vagasDaEmpresa);
     }
 
-    // --------------------------------------------------------
-    //  POST /vagas
-    //  Cria uma nova vaga de emprego
-    // --------------------------------------------------------
-    /*
-     * JSON de exemplo para criar uma vaga:
-     *   {
-     *     "titulo": "Analista de QA",
-     *     "descricao": "Testes manuais e automatizados.",
-     *     "publicacao": "2025-11-01",
-     *     "ativo": true,
-     *     "idEmpresa": 3
-     *   }
-     */
     @PostMapping
     public ResponseEntity<Vaga> criar(@RequestBody Vaga novaVaga) {
         novaVaga.setId(proximoId++);
@@ -137,10 +82,7 @@ public class VagaController {
         return ResponseEntity.status(HttpStatus.CREATED).body(novaVaga);
     }
 
-    // --------------------------------------------------------
-    //  PUT /vagas/{id}
-    //  Atualiza todos os dados de uma vaga existente
-    // --------------------------------------------------------
+   
     @PutMapping("/{id}")
     public ResponseEntity<Vaga> atualizar(@PathVariable Long id, @RequestBody Vaga dados) {
         for (int i = 0; i < vagas.size(); i++) {
@@ -153,10 +95,7 @@ public class VagaController {
         return ResponseEntity.notFound().build();
     }
 
-    // --------------------------------------------------------
-    //  DELETE /vagas/{id}
-    //  Remove uma vaga pelo ID
-    // --------------------------------------------------------
+    
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletar(@PathVariable Long id) {
         boolean removida = vagas.removeIf(v -> v.getId().equals(id));
